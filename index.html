@@ -875,9 +875,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      max-height: 58vh;
-      overflow-y: auto;
-      padding-right: 2px;
+      flex-shrink: 0;
     }
     @media (max-width: 540px) {
       .shop-grid { grid-template-columns: 1fr; }
@@ -926,12 +924,10 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      max-height: 210px;
-      overflow-y: auto;
-      padding-right: 2px;
+      flex-shrink: 0;
     }
     @media (max-width: 540px) {
-      .decree-grid { grid-template-columns: 1fr; }
+      .decree-grid { grid-template-columns: 1fr; gap: 5px; }
     }
     .decree-card {
       background: var(--bg-2);
@@ -1603,16 +1599,19 @@
       background: var(--bg-1);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       width: 100%;
       max-width: 500px;
-      max-height: 92vh;
+      max-height: 90vh;
+      max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
+    .modal > * { flex-shrink: 0; }
 
     .modal h2 {
       font-size: 18px;
@@ -1861,6 +1860,8 @@
       .stage-bar { flex-direction: column; align-items: stretch; gap: 6px; }
       .stage-actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px; width: 100%; }
       .stage-actions button { width: 100%; text-align: center; }
+      .modal { padding: 14px; gap: 10px; }
+      .decree-card { padding: 8px 10px; }
     }
   </style>
 </head>
